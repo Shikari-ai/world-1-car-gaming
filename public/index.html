@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Drive — Open World City</title>
+    <meta name="description" content="Explore a procedurally generated city in a sleek open-world driving simulator.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container"></div>
+    <div class="vignette"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo">APEX DRIVE</div>
+            <div class="loader-subtitle">OPEN WORLD</div>
+            <div class="loader-bar-track">
+                <div class="loader-bar-fill" id="load-bar"></div>
+            </div>
+            <div class="loader-status" id="load-status">Initializing engine...</div>
+        </div>
+    </div>
+
+    <!-- Main HUD -->
+    <div class="hud" id="hud" style="display:none;">
+
+        <!-- Top Bar: Street Name + Compass -->
+        <div class="hud-top-bar">
+            <div class="compass-container" id="compass">
+                <div class="compass-strip" id="compass-strip">
+                    <span class="compass-tick major">W</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick major">N</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick major">E</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick major">S</span>
+                    <span class="compass-tick minor">•</span>
+                    <span class="compass-tick minor">•</span>
+                </div>
+                <div class="compass-indicator">▼</div>
+            </div>
+            <div class="street-name" id="street-name">APEX BOULEVARD</div>
+        </div>
+
+        <!-- Bottom Left: Speedometer -->
+        <div class="hud-bottom-left">
+            <div class="speedo-container">
+                <canvas id="speedo-canvas" width="200" height="200"></canvas>
+                <div class="speedo-digital">
+                    <span class="speedo-value" id="speed-val">0</span>
+                    <span class="speedo-unit">KM/H</span>
+                </div>
+            </div>
+            <div class="gear-display">
+                <span class="gear-label">GEAR</span>
+                <span class="gear-value" id="gear-val">P</span>
+            </div>
+        </div>
+
+        <!-- Bottom Right: Minimap -->
+        <div class="hud-bottom-right">
+            <div class="minimap-frame">
+                <canvas id="minimap-canvas" width="220" height="220"></canvas>
+            </div>
+        </div>
+
+        <!-- Center Bottom: Controls Hint (fades out) -->
+        <div class="controls-toast" id="controls-toast">
+            <div class="toast-row"><kbd>W</kbd><kbd>S</kbd> Accelerate / Brake</div>
+            <div class="toast-row"><kbd>A</kbd><kbd>D</kbd> Steer</div>
+            <div class="toast-row"><kbd>SPACE</kbd> Handbrake</div>
+            <div class="toast-row"><kbd>C</kbd> Change Camera</div>
+        </div>
+
+        <!-- NPC Counter -->
+        <div class="npc-counter" id="npc-counter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="npc-count">0</span> NPCs nearby
+        </div>
+    </div>
+
+    <!-- Three.js Core -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
+
+    <!-- Loaders -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+
+    <!-- Post-Processing -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+    <script src="main.js"></script>
+</body>
+</html>
